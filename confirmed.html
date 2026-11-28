@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sinagtala: email confirmed</title>
+<style>
+  :root { --ink:#3a1d08; --amber:#d99a2b; --gold:#ffe033; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body { display: grid; place-items: center; padding: 1.5em; color: var(--ink);
+    background: linear-gradient(#fffdf6, #fbefd6); font: 500 clamp(16px, 4.2vw, 20px)/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 26em; text-align: center; }
+  .mark { width: 4.6em; height: 4.6em; margin: 0 auto 1em; border-radius: 50%; display: grid; place-items: center; background: #3d1c06; }
+  .mark svg { width: 55%; height: 55%; }
+  h1 { margin: 0 0 .4em; font-size: 1.5em; }
+  p { margin: .5em 0; }
+  .steps { margin: 1.2em auto 0; padding: 1em 1.2em; text-align: left; background: #fffdf7; border: .1em solid var(--amber); border-radius: .9em; font-size: .92em; }
+  .steps b { display: block; margin-bottom: .2em; }
+  .steps ol { margin: 0; padding-left: 1.2em; }
+  small { display: block; margin-top: 1.2em; opacity: .7; }
+  [hidden] { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <section id="ok">
+    <div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#ffe033" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <h1>Email confirmed</h1>
+    <p>Your Sinagtala account has been created.</p>
+    <div class="steps"><b>Go back to the Sinagtala app</b>
+      <ol><li>Switch to the Sinagtala app.</li><li>Tap <b style="display:inline">Proceed, start posting</b>.</li></ol></div>
+    <small>You can close this tab.</small>
+  </section>
+  <section id="bad" hidden>
+    <div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#ffe033" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6v7M12 17.5v.5"/></svg></div>
+    <h1>This link didn&rsquo;t work</h1>
+    <p>It may have expired or already been used. If the Sinagtala app already says your email is confirmed, you&rsquo;re all set.</p>
+    <small>Otherwise, go back to the app and tap &ldquo;I&rsquo;ve confirmed my email&rdquo; to check again.</small>
+  </section>
+</main>
+<script>
+  // Supabase puts the sign-in token (or an error) in the address after the #. This page doesn't need it,
+  // so read the error flag and then remove everything after the # right away.
+  var bad = /(^|[#&])error=/.test(location.hash);
+  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  if (bad) { document.getElementById('ok').hidden = true; document.getElementById('bad').hidden = false; }
+</script>
+</body>
+</html>
